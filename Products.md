@@ -24,7 +24,7 @@
 ]
 ```
 
-#GET /api/products/{productId}
+# GET /api/products/{productId}
 
 **<a name="ex-resp-single"></a>Example Response**
 ```
