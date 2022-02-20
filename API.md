@@ -38,7 +38,7 @@
   }
 ]
 ```
-# GET /api/products Attribute
+## GET /api/products Attribute
 
 | Attribute Name | Description                 | Example                             |
 |----------------|-----------------------------|-------------------------------------|
