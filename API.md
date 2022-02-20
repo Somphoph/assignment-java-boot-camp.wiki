@@ -40,9 +40,9 @@
 ```
 ## GET /api/products Attribute
 
-| Attribute Name | Description                 | Example                             |
-|----------------|-----------------------------|-------------------------------------|
-| keyword        | Keyword for search product  | **GET /api/products?keyword={keyword}** |
+| Attribute Name | Description                 | Required | Example                                 |
+|----------------|-----------------------------|----------|-----------------------------------------|
+| keyword        | Keyword for search product  | no       | **GET /api/products?keyword={keyword}** |
 
 
 # GET /api/products/{productId}
