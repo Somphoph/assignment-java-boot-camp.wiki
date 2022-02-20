@@ -1,129 +1,146 @@
 # Summary
 
-| Method | Url                              | Description               | Sample Valid Request Body      | Sample Valid Response Body                 | Attribute     |
-|--------|----------------------------------|---------------------------|--------------------------------|--------------------------------------------|---------------|
-| Get    | /api/products                    | Get all products          | -                              | [JSON](API#get-apiproducts)                | [Attribute]() |
-| Get    | /api/products/{productId}        | Get products by ID        | -                              | [JSON](API#get-apiproductsproductid)       | -             |
-| Get    | /api/products/{productId}/images | Get all images by product | -                              | [JSON](API#get-apiproductsproductidimages) | -             |
-| Put    | /api/cart                        | Add product to cart       | [JSON](API#put-apicartrequest) | [JSON](API#put)                            | -             |
-| Get    | /api/cart                        | Get cart data             | -                              | [JSON]()                                   | -             |
-| Get    | /api/address                     | Get Address               | -                              | [JSON]()                                   | -             |
-| Post   | /api/orders                      | Create order              | [JSON]()                       | [JSON]()                                   | -             |
-| Get    | /api/orders/{orderId}            | Get Order by ID           | -                              | [JSON]()                                   | -             |
-| Get    | /api/paymentTypes                | Get all payment type      | -                              | [JSON]()                                   | -             |
-
-
+| Method | Url                              | Description               | Sample Valid Request Body  | Sample Valid Response Body                 | Attribute                                  |
+|--------|----------------------------------|---------------------------|----------------------------|--------------------------------------------|--------------------------------------------|
+| Get    | /api/products                    | Get all products          | -                          | [JSON](API#get-apiproducts)                | [Attribute](API#get-apiproducts-attribute) |
+| Get    | /api/products/{productId}        | Get products by ID        | -                          | [JSON](API#get-apiproductsproductid)       | -                                          |
+| Get    | /api/products/{productId}/images | Get all images by product | -                          | [JSON](API#get-apiproductsproductidimages) | -                                          |
+| Put    | /api/cart                        | Add product to cart       | [JSON](API#put-apicart)    | [JSON](API#put-apicart)                    | -                                          |
+| Get    | /api/cart                        | Get cart data             | -                          | [JSON](API#get-apicart)                    | -                                          |
+| Get    | /api/address                     | Get Address               | -                          | [JSON](API#get-apiaddress)                 | -                                          |
+| Post   | /api/orders                      | Create order              | [JSON](API#post-apiorders) | [JSON](API#post-apiorders)                 | -                                          |
+| Get    | /api/orders/{orderId}            | Get Order by ID           | -                          | [JSON](API#get-apiordersorderid)           | -                                          |
+| Get    | /api/payment-types               | Get all payment type      | -                          | [JSON](API#get-apipayment-types)           | -                                          |
 
 # GET /api/products
 
 **Example Response**
+
 ```json
 [
-    {
-        "productId" : 1,
-        "productName" : "จอคอม AOC 24G2E 23.8\" IPS Gaming Monitor 144Hz",
-        "normalPrice": 7190,
-        "price": 6990,
-        "discount": 200,
-        "percDiscount": 2,
-        "lastPromoDate": "2022-07-01",
-        "star":3,
-        "brand": "AOC"
-    },
-    {
-        "productId" : 2,
-        "productName" : "จอคอม Dell Alienware 25 AW2521H 24.5\" IPS Gaming Monitor 360Hz",
-        "price": 28990,
-        "star":3,
-        "brand": "Dell"
-    }
-]
-```
-
-# GET /api/products/{productId}
-
-**Example Response**
-```json
-{
-    "productId" : 1,
-    "productName" : "จอคอม AOC 24G2E 23.8\" IPS Gaming Monitor 144Hz",
+  {
+    "productId": 1,
+    "productName": "จอคอม AOC 24G2E 23.8\" IPS Gaming Monitor 144Hz",
     "normalPrice": 7190,
     "price": 6990,
     "discount": 200,
     "percDiscount": 2,
     "lastPromoDate": "2022-07-01",
-    "star":3,
+    "star": 3,
     "brand": "AOC"
+  },
+  {
+    "productId": 2,
+    "productName": "จอคอม Dell Alienware 25 AW2521H 24.5\" IPS Gaming Monitor 360Hz",
+    "price": 28990,
+    "star": 3,
+    "brand": "Dell"
+  }
+]
+```
+# GET /api/products Attribute
+
+| Attribute Name | Description                 | Example                             |
+|----------------|-----------------------------|-------------------------------------|
+| keyword        | Keyword for search product  | **GET /api/products?keyword={keyword}** |
+
+
+# GET /api/products/{productId}
+
+**Example Response**
+
+```json
+{
+  "productId": 1,
+  "productName": "จอคอม AOC 24G2E 23.8\" IPS Gaming Monitor 144Hz",
+  "normalPrice": 7190,
+  "price": 6990,
+  "discount": 200,
+  "percDiscount": 2,
+  "lastPromoDate": "2022-07-01",
+  "star": 3,
+  "brand": "AOC"
 }
 ```
+
 # GET /api/products/{productId}/images
 
 **Example Response**
+
 ```json
 {
   "amount": 3,
-  "images" :[
+  "images": [
     {
-      "thumbnail" : "/thumbnail/product/ptmb1.jpg",
-      "image" : "/thumbnail/product/ptimg1.jpg"
+      "thumbnail": "/thumbnail/product/ptmb1.jpg",
+      "image": "/thumbnail/product/ptimg1.jpg"
     },
     {
-      "thumbnail" : "/thumbnail/product/ptmb2.jpg",
-      "image" : "/thumbnail/product/ptimg2.jpg"
+      "thumbnail": "/thumbnail/product/ptmb2.jpg",
+      "image": "/thumbnail/product/ptimg2.jpg"
     }
   ]
 }
 ```
-#PUT /api/cart
 
-#### <a name="put-apicartrequest"></a>Example Request
+# PUT /api/cart
+
+**Example Request**
+
 ```json
 {
   "productId": 1,
   "amount": 1
 }
 ```
-**Example Response**
-```json
-{
-  "message" : "success"
-}
-```
-#GET /api/cart
 
 **Example Response**
+
 ```json
 {
-  "products" : [
+  "message": "success"
+}
+```
+
+# GET /api/cart
+
+**Example Response**
+
+```json
+{
+  "products": [
     {
       "productId": 1,
       "productName": "จอคอม AOC 24G2E 23.8\" IPS Gaming Monitor 144Hz",
-      "amount" : 1,
-      "price" : 6990,
-      "total" : 13980
+      "amount": 1,
+      "price": 6990,
+      "total": 13980
     }
   ]
 }
 ```
 
-#GET /api/address
+# GET /api/address
+
 **Example Response**
 
 ```json
 [
   {
-    "addressId" : 10,
+    "addressId": 10,
     "address1": "999/333 หมู่บ้านเจริญจิต ซอยเจริญใจ",
-    "address2" : "ถนนเจริญสุข แขวงรามอินทรา",
-    "district" : "เขตคันนายาว",
-    "postCode" : "10230",
-    "default" : true
+    "address2": "ถนนเจริญสุข แขวงรามอินทรา",
+    "district": "เขตคันนายาว",
+    "postCode": "10230",
+    "default": true
   }
 ]
 ```
 
-#POST /api/orders
+# POST /api/orders
+
 **Example Request**
+
 ```json
 {
   "products": [
@@ -132,10 +149,11 @@
       "amount": 1
     }
   ],
-  "addressId" : 10,
-  "paymentTypeId" : 1
+  "addressId": 10,
+  "paymentTypeId": 1
 }
 ```
+
 **Example Response**
 
 ```json
@@ -143,14 +161,38 @@
   "message": "success"
 }
 ```
-#GET /api/orders/{orderId}
-**Example Resonse**
+
+# GET /api/orders/{orderId}
+
+**Example Response**
+
 ```json
 {
   "orderNumber": "202202201500399876",
-  "orderDate" : "20220220 16:50:30.500",
-  "payDate" : "20220220 16:51:05.500",
-  "total" : 16000,
-  "grandTotal" : 17000
+  "orderDate": "20220220 16:50:30.500",
+  "payDate": "20220220 16:51:05.500",
+  "total": 16000,
+  "grandTotal": 17000
 }
+```
+
+# GET /api/payment-types
+
+**Example Response**
+
+```json
+[
+  {
+    "paymentTypeId": 1,
+    "paymentTypeName": "Debit/Credit Card"
+  },
+  {
+    "paymentTypeId" : 2,
+    "paymentTypeName" : "ชำระเงินปลายทาง"
+  },
+  {
+    "paymentTypeId" : 3,
+    "paymentTypeName" : "ชำระเงินผ่านเคาน์เตอร์"
+  }
+]
 ```
