@@ -49,6 +49,7 @@
 
 **Example Response**
 
+* HTTP Code 200
 ```json
 {
   "productId": 1,
@@ -62,7 +63,12 @@
   "brand": "AOC"
 }
 ```
-
+* HTTP Code 404
+```json
+{
+  "message" : "Product Id={productId} not found."
+}
+```
 # GET /api/products/{productId}/images
 
 **Example Response**
