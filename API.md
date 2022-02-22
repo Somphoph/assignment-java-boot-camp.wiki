@@ -15,7 +15,7 @@
 # GET /api/products
 
 **Example Response**
-
+* HTTP Code 200
 ```json
 [
   {
@@ -63,16 +63,11 @@
   "brand": "AOC"
 }
 ```
-* HTTP Code 404
-```json
-{
-  "message" : "Product Id={productId} not found."
-}
-```
+
 # GET /api/products/{productId}/images
 
 **Example Response**
-
+* HTTP Code 200
 ```json
 {
   "amount": 3,
@@ -101,7 +96,7 @@
 ```
 
 **Example Response**
-
+* HTTP Code 200
 ```json
 {
   "message": "success"
@@ -111,7 +106,7 @@
 # GET /api/cart
 
 **Example Response**
-
+* HTTP Code 200
 ```json
 {
   "products": [
@@ -129,7 +124,7 @@
 # GET /api/address
 
 **Example Response**
-
+* HTTP Code 200
 ```json
 [
   {
@@ -161,7 +156,7 @@
 ```
 
 **Example Response**
-
+* HTTP Code 200
 ```json
 {
   "message": "success"
@@ -171,7 +166,7 @@
 # GET /api/orders/{orderId}
 
 **Example Response**
-
+* HTTP Code 200
 ```json
 {
   "orderNumber": "202202201500399876",
@@ -185,7 +180,7 @@
 # GET /api/payment-types
 
 **Example Response**
-
+* HTTP Code 200
 ```json
 [
   {
