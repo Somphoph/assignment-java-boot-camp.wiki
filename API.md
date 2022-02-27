@@ -91,7 +91,7 @@
 }
 ```
 
-# POST /api/cart
+# POST /api/users/{userId}/cart
 
 **Example Request**
 
@@ -112,7 +112,7 @@
 }
 ```
 
-# GET /api/cart
+# GET /api/users/{userId}/cart
 
 **Example Response**
 
@@ -138,7 +138,7 @@
 }
 ```
 
-# GET /api/address
+# GET /api/users/{userId}/address
 
 **Example Response**
 
